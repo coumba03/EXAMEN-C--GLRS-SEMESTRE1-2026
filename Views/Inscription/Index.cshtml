@@ -1,0 +1,33 @@
+@model IEnumerable<GestEtudiant.Models.Inscription>
+
+@{
+    ViewData["Title"] = "Liste des Inscriptions";
+}
+
+<h2>Liste des Inscriptions</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nouvelle Inscription</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Étudiant</th>
+            <th>Classe</th>
+            <th>Année Scolaire</th>
+            <th>Date d'Inscription</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Etudiant?.Prenom @item.Etudiant?.Nom</td>
+                <td>@item.Classe?.Libelle</td>
+                <td>@item.AnneeScolaire?.Libelle</td>
+                <td>@item.DateInscription.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>

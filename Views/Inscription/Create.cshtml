@@ -1,0 +1,35 @@
+@model GestEtudiant.Models.Inscription
+
+@{
+    ViewData["Title"] = "Nouvelle Inscription";
+}
+
+<h2>Nouvelle Inscription</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label>Étudiant</label>
+        <select asp-for="EtudiantId" class="form-control" asp-items="ViewBag.Etudiants">
+            <option value="">-- Sélectionner un étudiant --</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>Classe</label>
+        <select asp-for="ClasseId" class="form-control" asp-items="ViewBag.Classes">
+            <option value="">-- Sélectionner une classe --</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>Année Scolaire</label>
+        <select asp-for="AnneeScolaireId" class="form-control" asp-items="ViewBag.AnneesScolaires">
+            <option value="">-- Sélectionner une année --</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <input type="submit" value="Inscrire" class="btn btn-success" />
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+    </div>
+</form>

@@ -1,0 +1,50 @@
+@model IEnumerable<GestEtudiant.Models.Inscription>
+
+@{
+    ViewData["Title"] = "Inscriptions par Classe";
+}
+
+<h2>Inscriptions par Classe</h2>
+
+<form method="get">
+    <div class="form-group">
+        <label>Sélectionner une classe :</label>
+        <select name="classeId" class="form-control" asp-items="ViewBag.Classes" onchange="this.form.submit()">
+            <option value="">-- Toutes les classes --</option>
+        </select>
+    </div>
+</form>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Étudiant</th>
+                <th>Classe</th>
+                <th>Année Scolaire</th>
+                <th>Date d'Inscription</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Etudiant?.Prenom @item.Etudiant?.Nom</td>
+                    <td>@item.Classe?.Libelle</td>
+                    <td>@item.AnneeScolaire?.Libelle</td>
+                    <td>@item.DateInscription.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Aucune inscription trouvée pour cette classe.</p>
+}
+
+<p>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste complète</a>
+    <a asp-action="Create" class="btn btn-primary">Nouvelle Inscription</a>
+</p>
